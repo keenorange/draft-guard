@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "草稿卫士 DraftGuard — 防丢草稿箱 & 干净复制",
+  "short_name": "草稿卫士",
+  "version": "1.0.0",
+  "description": "100%纯本地：全网输入框自动防丢草稿（误关/刷新1秒找回）、复制自动去多余版权声明、一键解除禁止复制。",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "tabs"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "草稿卫士 DraftGuard",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "commands": {
+    "toggle-unlock-copy": {
+      "suggested_key": {
+        "default": "Alt+Shift+C",
+        "mac": "Alt+Shift+C"
+      },
+      "description": "一键开启/关闭当前网站「解除禁止选中与复制」"
+    }
+  }
+}

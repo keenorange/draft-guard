@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>草稿卫士 DraftGuard — 5 分钟自测靶场</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      max-width: 820px;
+      margin: 28px auto;
+      padding: 0 20px 60px;
+      line-height: 1.65;
+    }
+    h1 { font-size: 24px; margin-bottom: 6px; }
+    .sub { color: #64748b; font-size: 14px; margin-bottom: 24px; }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .card h2 { font-size: 16px; margin: 0 0 8px; display: flex; align-items: center; gap: 8px; }
+    .tag {
+      font-size: 11px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .tag.warn { background: #fef3c7; color: #b45309; }
+    .tag.red { background: #fee2e2; color: #dc2626; }
+    textarea, input[type="password"], .rich-editor, .paste-verify {
+      width: 100%;
+      box-sizing: border-box;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 14px;
+      margin-top: 8px;
+      font-family: inherit;
+    }
+    .rich-editor {
+      min-height: 92px;
+      background: #fffbeb;
+      outline: none;
+    }
+    .btn-row { margin-top: 10px; display: flex; gap: 10px; }
+    button {
+      background: #dc2626;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: #b91c1c; }
+    .locked-box {
+      user-select: none;
+      -webkit-user-select: none;
+      background: #f1f5f9;
+      border: 1px dashed #94a3b8;
+      border-radius: 8px;
+      padding: 14px;
+      margin-top: 8px;
+      color: #334155;
+    }
+    .tail-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 8px;
+      padding: 14px;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <h1>草稿卫士 DraftGuard · 5 分钟本地自测靶场</h1>
+  <p class="sub">
+    在 Chrome / Edge 加载本插件后，直接按顺序验完下面 4 项功能（若以 <code>file://</code> 打开，请先在扩展详情页开启「允许访问文件网址」；或用 <code>python -m http.server 8765</code> 访问）。
+  </p>
+
+  <section class="card">
+    <h2><span class="tag">测试 1</span> 普通输入框 &amp; 富文本防丢恢复（模拟小红书/知乎写一半崩溃）</h2>
+    <textarea id="demoTextarea" rows="4" placeholder="在这里随便敲一段超过 10 字的话，停顿 1.5 秒，然后点下方红色按钮模拟手滑刷新…"></textarea>
+    <div id="demoRich" class="rich-editor" contenteditable="true" aria-label="小红书正文模拟编辑器"></div>
+    <div class="btn-row">
+      <button onclick="location.reload()">模拟手滑刷新页面（内容瞬间清空！）</button>
+    </div>
+    <p style="font-size:12px;color:#64748b;margin-top:8px;">
+      刷新清空后，点浏览器右上角 <strong>草稿卫士图标</strong> → 点击 <strong>「填回页面」</strong>，确认文字原封不动回来。
+    </p>
+  </section>
+
+  <section class="card">
+    <h2><span class="tag warn">测试 2</span> 隐私安全：密码框绝对不被记录</h2>
+    <input type="password" name="password" placeholder="输入一串测试密码（如 TestSecret999），打开插件确认绝不会出现在草稿列表里" />
+  </section>
+
+  <section class="card">
+    <h2><span class="tag">测试 3</span> 自动干净复制（模拟知乎/CSDN 强行塞版权废话尾巴）</h2>
+    <div class="tail-box" id="tailTrap">
+      选中这句话按 Ctrl+C 复制：真正好用的小工具不需要复杂菜单，只要在关键时刻帮你省一次崩溃就值回票价。
+    </div>
+    <textarea class="paste-verify" rows="3" placeholder="把上面复制的内容 Ctrl+V 粘到这里：如果插件生效，末尾不会出现「著作权归作者所有…」废话尾巴！"></textarea>
+  </section>
+
+  <section class="card">
+    <h2><span class="tag red">测试 4</span> 快捷键一键解除「禁止选中 / 禁止右键 / 禁止复制」</h2>
+    <div class="locked-box" id="lockedTrap">
+      默认状态下这段文字无法鼠标选中、右键失灵、Ctrl+C 也会弹窗拦截。按下 <strong>Alt + Shift + C</strong>（或在插件弹窗打开「解锁当前页选中与复制」），立刻就可以自由划词复制这段测试文本！
+    </div>
+  </section>
+
+  <script>
+    // Simulate Zhihu / CSDN injecting copyright tail on copy
+    document.getElementById("tailTrap").addEventListener("copy", (e) => {
+      const sel = window.getSelection().toString();
+      if (!sel) return;
+      e.clipboardData.setData(
+        "text/plain",
+        sel + "\n\n作者：测试网站\n链接：https://example.com/spam\n著作权归作者所有，商业转载请联系作者获得授权！"
+      );
+      e.preventDefault();
+    });
+
+    // Simulate aggressive anti-select / anti-copy website
+    const locked = document.getElementById("lockedTrap");
+    locked.addEventListener("selectstart", (e) => e.preventDefault());
+    locked.addEventListener("contextmenu", (e) => e.preventDefault());
+    locked.addEventListener("copy", (e) => {
+      e.preventDefault();
+      alert("模拟弹窗：请先登录或开通 VIP 会员后再复制！");
+    });
+  </script>
+</body>
+</html>

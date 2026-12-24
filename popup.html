@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>草稿卫士</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="" class="brand-icon" />
+        <span class="brand-name">草稿卫士</span>
+      </div>
+      <button class="unlock-btn" id="btnUnlockSite" title="遇到划不中字、禁右键的网页时开启（快捷键 Alt+Shift+C）">
+        <span class="dot"></span>
+        <span id="unlockBtnLabel">解除禁止复制</span>
+      </button>
+    </header>
+
+    <div class="controls">
+      <input type="text" id="searchInput" class="search" placeholder="搜索草稿…" />
+      <div class="seg">
+        <button class="seg-btn active" id="tabSite" data-scope="site">本站</button>
+        <button class="seg-btn" id="tabAll" data-scope="all">全部</button>
+      </div>
+      <button class="clear-btn" id="btnClear" title="清空未置顶的草稿">清空</button>
+    </div>
+
+    <main class="list" id="draftList"></main>
+
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
